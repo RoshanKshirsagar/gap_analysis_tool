@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow-lg">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">📤 Step 1: Upload RCM File</h4>
+            </div>
+            <div class="card-body">
+                <p class="text-muted mb-4">
+                    Upload your Risk and Control Matrix Excel file to begin the AI-powered gap analysis.
+                </p>
+                
+                <form action="{{ url_for('upload_file') }}" method="post" enctype="multipart/form-data" id="uploadForm">
+                    <div class="mb-3">
+                        <label for="file" class="form-label">Choose Excel File (.xlsx)</label>
+                        <input type="file" class="form-control" id="file" name="file" accept=".xlsx" required>
+                    </div>
+                    
+                    <div class="alert alert-info">
+                        <strong>Required Columns:</strong>
+                        <ul class="mb-0 mt-2">
+                            <li>Process</li>
+                            <li>Sub-Process</li>
+                            <li>Risk Description</li>
+                            <li>Control Description</li>
+                        </ul>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-lg w-100">
+                        📤 Upload and Continue
+                    </button>
+                </form>
+            </div>
+        </div>
+        
+        <div class="mt-4 text-center">
+            <small class="text-muted">
+                A smart tool to analyze your Risk and Control Matrix. 
+                This process guides you from upload to analysis in a few simple steps.
+            </small>
+        </div>
+    </div>
+</div>
+
+<script>
+document.getElementById('uploadForm').onsubmit = function() {
+    const button = this.querySelector('button[type="submit"]');
+    button.innerHTML = '<span class="spinner-border spinner-border-sm" role="status"></span> Uploading...';
+    button.disabled = true;
+};
+</script>
+{% endblock %}
